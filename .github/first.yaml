@@ -8,11 +8,6 @@ jobs:
   build:
     run-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v2
-        with:
-          terraform_version: '1.8.5'
-      - name: Verify Terraform
-        run: terraform -version
+      - name: print hello world
+        uses: echo "Hello World"
+    
