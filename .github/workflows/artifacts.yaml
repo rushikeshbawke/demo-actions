@@ -1,0 +1,23 @@
+name: Build and save artifact
+
+on: 
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+ 
+            - name: Build project
+              run: echo "Hello world" > output.txt
+
+            - name: Upload Artifact
+              uses: actions/upload_artifact@v4
+              with:
+                name: demo-artifact
+                path: ooutput.txt
