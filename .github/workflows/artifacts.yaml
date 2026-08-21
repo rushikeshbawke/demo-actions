@@ -6,18 +6,16 @@ on:
     pull_request:
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v4
- 
-            - name: Build project
-              run: echo "Hello world" > output.txt
+      - name: Build project
+        run: echo "Hello World" > output.txt
 
-            - name: Upload Artifact
-              uses: actions/upload_artifact@v4
-              with:
-                name: demo-artifact
-                path: ooutput.txt
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-artifact
+          path: output.txt
