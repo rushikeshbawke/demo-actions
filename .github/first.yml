@@ -1,4 +1,4 @@
-name: Terraform install
+name: Hello World
 
 on:
   push:
