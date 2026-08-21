@@ -1,12 +1,12 @@
-name : Terraform install
+name: Terraform install
 
-on :
-  push :
-    branches : [main]
+on:
+  push:
+    branches: [main]
 
-jobs : 
+jobs: 
   build:
-    run-on : ubuntu-latest
+    run-on: ubuntu-latest
       - name: Checkout code
         uses: actions/checkout@v4
       - name: Setup Terraform
