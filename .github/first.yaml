@@ -1,17 +1,17 @@
 name : Terraform install
 
-on : [push]
+on :
+  push :
+    branches : [main]
 
 jobs : 
   build:
     run-on : ubuntu-latest
       - name: Checkout code
         uses: actions/checkout@v4
-
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v2
         with:
           terraform_version: '1.8.5'
-
       - name: Verify Terraform
         run: terraform -version
