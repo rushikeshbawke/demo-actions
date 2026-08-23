@@ -1,0 +1,58 @@
+name: Terraform AWS Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Build project
+        run: echo "Building project..."
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Run tests
+        run: echo "Running tests..."
+
+  terraform-init:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Terraform Init
+        run: terraform init
+
+  terraform-plan:
+    runs-on: ubuntu-latest
+    needs: terraform-init
+    steps:
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan
+
+  terraform-apply:
+    runs-on: ubuntu-latest
+    needs: terraform-plan
+    concurrency: 
+      group: terraform-apply-${{ github.ref }}
+      cancel-in-progress: false   # never cancel an apply in progress
+    if: github.ref == 'refs/heads/main'   # only apply on main branch
+    steps:
+      - name: Terraform Apply
+        run: terraform apply -auto-approve tfplan
+
+  deploy-aws:
+    runs-on: ubuntu-latest
+    needs: terraform-apply
+    concurrency:
+      group: aws-deploy-${{ github.ref }}
+      cancel-in-progress: true
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Deploy to AWS ECS
+        run: echo "Deploying application to AWS ECS..."
