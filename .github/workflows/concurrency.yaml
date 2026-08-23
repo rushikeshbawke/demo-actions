@@ -1,0 +1,43 @@
+name: CI/CD Workflow
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# Concurrency ensures only one workflow per branch runs at a time
+concurrency:
+  group: ci-${{ github.ref }}   
+  cancel-in-progress: true      # cancel older runs if new one starts
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build project
+        run: echo "Building project..."
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build   
+    steps:
+      - name: Run tests
+        run: echo "Running tests..."
+
+  security-scan:
+    runs-on: ubuntu-latest
+    needs: test   
+    steps:
+      - name: Security scan
+        run: echo "Scanning for vulnerabilities..."
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: security-scan   
+    steps:
+      - name: Deploy project
+        run: echo "Deploying project..."
