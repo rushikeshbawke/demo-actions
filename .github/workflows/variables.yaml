@@ -1,0 +1,15 @@
+name: variable and secrets
+
+on: [workflow_dispatch]
+
+env:
+    CONTAINER_REGISTRY: docker.io
+    IMAGE_NAME: github-actions-nginx
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+
+  deploy:
+    runs-on: ubuntu-latest
+    
