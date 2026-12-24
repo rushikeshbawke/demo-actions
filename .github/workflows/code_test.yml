@@ -6,7 +6,7 @@ on:
 jobs:
   test_code:
     name: run flake8 linter    # job name
-    runs-on: ubuntu:latest     # runner required to run dependency and app. it is epharmal in nature which is gone delted after the execution.
+    runs-on: ubuntu-latest     # runner required to run dependency and app. it is epharmal in nature which is gone delted after the execution.
 
     steps:
       - name: checkout repository
