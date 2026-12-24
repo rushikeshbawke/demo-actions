@@ -4,29 +4,25 @@ on:
   workflow_dispatch:
 
 jobs:
-  test_code:
-    name: run flake8 linter    # job name
-    runs-on: ubuntu-latest     # runner required to run dependency and app. it is epharmal in nature which is gone delted after the execution.
+  lint:
+    runs-on: ubuntu-latest
 
     steps:
-      - name: checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup python
-        uses: actions/setup-python@v7
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Verify Files
-        run: |
-          pwd
-          ls -la
-          python --version
-          
-      - name: Install Dependancies
+
+      - name: Check Python Version
+        run: python --version
+
+      - name: Install Flake8
         run: |
           python -m pip install --upgrade pip
-          pip install -r .github/requirements-dev.txt
+          python -m pip install flake8
 
-      - name: Run flake8 linting
-        run: |
-          python -m flake8 .
+      - name: Run Python Linting
+        run: python -m flake8 .
